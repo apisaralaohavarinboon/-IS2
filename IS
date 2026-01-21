@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เว็บนับจังหวะ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1 id="count">พร้อม</h1>
+
+  <label>
+    BPM:
+    <input type="number" id="bpm" value="60">
+  </label>
+
+  <br><br>
+  <button onclick="start()">เริ่ม</button>
+  <button onclick="stop()">หยุด</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
+body {
+  text-align: center;
+  font-family: sans-serif;
+  margin-top: 50px;
+}
+
+#count {
+  font-size: 80px;
+}
+let beat = 1;
+let interval = null;
+
+function start() {
+  stop();
+  const bpm = document.getElementById("bpm").value;
+  const ms = 60000 / bpm;
+
+  interval = setInterval(() => {
+    document.getElementById("count").textContent = beat;
+    beat++;
+    if (beat > 4) beat = 1;
+  }, ms);
+}
+
+function stop() {
+  clearInterval(interval);
+  beat = 1;
+  document.getElementById("count").textContent = "พร้อม";
+}
